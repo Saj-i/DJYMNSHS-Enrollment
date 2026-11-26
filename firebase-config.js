@@ -12,13 +12,13 @@
 //  protects the data is firestore.rules, not hiding this file.
 // ==============================================================
 
-const firebaseConfig = {
-  apiKey: "AIzaSyCkXPagLWwg8vIYCovFcxhSgxbHJA3Y89w",
-  authDomain: "djymnshsenrollment.firebaseapp.com",
-  projectId: "djymnshsenrollment",
-  storageBucket: "djymnshsenrollment.firebasestorage.app",
-  messagingSenderId: "885279063948",
-  appId: "1:885279063948:web:649452ba89d29071bf20a9"
+export const firebaseConfig = {
+  apiKey: "PASTE_HERE",
+  authDomain: "PASTE_HERE",
+  projectId: "PASTE_HERE",
+  storageBucket: "PASTE_HERE",
+  messagingSenderId: "PASTE_HERE",
+  appId: "PASTE_HERE"
 };
 
 // if the apiKey is still "PASTE_HERE" the site runs in DEMO MODE

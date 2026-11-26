@@ -64,8 +64,9 @@ function validateStep(stepEl) {
     if (f.type === "radio" && f.closest("[hidden]")) continue;
 
     if (!f.checkValidity()) {
+      f.scrollIntoView({ behavior: "smooth", block: "center" });
       f.reportValidity(); // browser shows the little message bubble
-      fail("Please fix the highlighted field first.");
+      fail("Please check: " + fieldName(f));
       return false;
     }
   }
@@ -91,6 +92,18 @@ function validateStep(stepEl) {
   }
 
   return true;
+}
+
+// finds the label text of a field so the error says WHICH one is wrong
+function fieldName(f) {
+  if (f.type === "radio") {
+    const group = f.closest(".choices");
+    if (group && group.previousElementSibling) return group.previousElementSibling.textContent.trim();
+    return "a required choice";
+  }
+  const label = f.closest("label");
+  if (label && label.querySelector("span")) return label.querySelector("span").textContent.trim();
+  return "a required field";
 }
 
 function fail(msg) {

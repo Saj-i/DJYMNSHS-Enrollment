@@ -28,13 +28,25 @@ $("loginForm").addEventListener("submit", async function (e) {
     // onAuth below will switch the screen for us
     if (db.isDemo) location.reload();
   } catch (err) {
-    // keep the message vague on purpose, wag sabihin kung alin ang mali
-    $("loginError").textContent = "Wrong email or password.";
+    console.error(err);
+    $("loginError").textContent = loginMessage(err);
     $("password").value = "";
   }
   $("loginBtn").disabled = false;
   $("loginBtn").textContent = "Log in";
 });
+
+// turns firebase error codes into normal sentences
+function loginMessage(err) {
+  const code = err && err.code ? err.code : "";
+  if (code === "auth/unauthorized-domain") return "This website's domain isn't allowed yet. Add it in Firebase: Authentication → Settings → Authorized domains.";
+  if (code === "auth/operation-not-allowed") return "Email/Password login is not enabled in Firebase (Authentication → Sign-in method).";
+  if (code === "auth/network-request-failed") return "No internet connection. Try again.";
+  if (code === "auth/too-many-requests") return "Too many tries. Wait a few minutes then try again.";
+  if (code === "auth/invalid-api-key" || code === "auth/api-key-not-valid.-please-pass-a-valid-api-key.") return "The Firebase config in firebase-config.js is wrong.";
+  if (code) return "Wrong email or password. (" + code + ")";
+  return "Wrong email or password.";
+}
 
 $("logoutBtn").addEventListener("click", async function () {
   await db.logout();
@@ -51,6 +63,9 @@ db.onAuth(function (user) {
     $("loginView").hidden = false;
     $("dashView").hidden = true;
   }
+}).catch(function (err) {
+  console.error(err);
+  $("loginError").textContent = "Can't connect to Firebase. Check firebase-config.js and your internet.";
 });
 
 // ===================== loading + showing records =====================
