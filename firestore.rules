@@ -4,9 +4,6 @@ rules_version = '2';
 //  Paste this in Firebase Console -> Firestore Database -> Rules
 //  then press Publish.
 //
-//  CHANGE registrar@yourschool.com to the registrar's real email
-//  (the same email you made in Authentication -> Users).
-//
 //  What it does:
 //   - anyone can SUBMIT an enrollment (students / parents)
 //   - NOBODY can read, edit, or delete except the registrar account
@@ -22,7 +19,7 @@ service cloud.firestore {
                     && request.resource.data.refNo is string;
 
       allow read, update, delete: if request.auth != null
-                    && request.auth.token.email in ['registrar@yourschool.com'];
+                    && request.auth.token.email == 'registrar@djymnshs.com';
     }
   }
 }
