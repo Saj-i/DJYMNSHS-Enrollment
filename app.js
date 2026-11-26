@@ -2,7 +2,7 @@
 //  app.js - the student enrollment form (step by step)
 // ==============================================================
 
-import { saveEnrollment, isDemo } from "./db.js";
+import { saveEnrollment } from "./db.js";
 
 // ----- little helpers so my code is shorter -----
 const $ = function (id) { return document.getElementById(id); };
@@ -319,9 +319,6 @@ function showSuccess(refNo) {
   $("refNo").textContent = refNo;
   window.scrollTo({ top: 0, behavior: "smooth" });
   confetti();
-  if (isDemo) {
-    console.log("DEMO MODE: saved only in this browser.");
-  }
 }
 
 // little confetti burst (green + gold, of course)

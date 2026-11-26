@@ -11,11 +11,6 @@ let openId = null;    // which record is open in the popup
 
 $("year").textContent = new Date().getFullYear();
 
-if (db.isDemo) {
-  $("demoBanner").hidden = false;
-  $("demoBanner2").hidden = false;
-}
-
 // ===================== login / logout =====================
 $("loginForm").addEventListener("submit", async function (e) {
   e.preventDefault();
@@ -26,7 +21,6 @@ $("loginForm").addEventListener("submit", async function (e) {
   try {
     await db.login($("email").value.trim(), $("password").value);
     // onAuth below will switch the screen for us
-    if (db.isDemo) location.reload();
   } catch (err) {
     console.error(err);
     $("loginError").textContent = loginMessage(err);
