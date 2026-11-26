@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b5d34">
+  <title>Online Enrollment | Don Jose Ynares Memorial National Senior High School</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- floating gold bubbles in the background (just for design hehe) -->
+  <div class="bubbles" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <header class="top">
+    <img src="logo.png" alt="School logo" class="logo" onerror="this.style.display='none'">
+    <div>
+      <p class="small-title">Republic of the Philippines · Department of Education</p>
+      <h1>Don Jose Ynares Memorial National Senior High School</h1>
+      <p class="tagline">Basic Education Enrollment Form</p>
+    </div>
+  </header>
+
+  <main class="card" id="formCard">
+
+    <!-- progress -->
+    <div class="progress-wrap">
+      <div class="progress-text"><span id="stepLabel">Step 1 of 8</span><span id="stepTitle"></span></div>
+      <div class="progress"><div class="progress-bar" id="bar"></div></div>
+    </div>
+
+    <p class="hint">Fill out everything. Text will turn into CAPITAL letters automatically, so no need to worry about that.</p>
+
+    <form id="enrollForm" novalidate>
+
+      <!-- STEP 1: school year + grade -->
+      <section class="step" data-title="School Year & Grade">
+        <h2>1. School Year &amp; Grade Level</h2>
+
+        <div class="grid">
+          <label class="field"><span>School Year (start)</span>
+            <input type="number" id="syStart" min="2000" max="2100" placeholder="2026" required></label>
+          <label class="field"><span>School Year (end)</span>
+            <input type="number" id="syEnd" min="2000" max="2100" placeholder="2027" required></label>
+        </div>
+
+        <label class="field"><span>Learner Reference No. (LRN) — leave blank if you don't have one yet</span>
+          <input type="text" id="lrn" inputmode="numeric" maxlength="12" pattern="\d{12}" placeholder="12 digits" title="LRN must be exactly 12 digits">
+          <small id="lrnMsg"></small></label>
+
+        <p class="label">Grade Level to Enroll</p>
+        <div class="choices">
+          <label class="pill"><input type="radio" name="gradeType" value="Graded" checked><span>Graded</span></label>
+          <label class="pill"><input type="radio" name="gradeType" value="Non-Graded"><span>Non-Graded (SNEd only)</span></label>
+        </div>
+
+        <div id="gradeBox">
+          <p class="label">Specify Grade Level</p>
+          <div class="choices">
+            <label class="pill"><input type="radio" name="grade" value="11" required><span>Grade 11</span></label>
+            <label class="pill"><input type="radio" name="grade" value="12"><span>Grade 12</span></label>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 2: learner info -->
+      <section class="step" data-title="Learner Information" hidden>
+        <h2>2. Learner's Personal Information</h2>
+
+        <label class="field"><span>PSA Birth Certificate No. (if available)</span>
+          <input type="text" id="psa" class="caps"></label>
+
+        <div class="grid">
+          <label class="field"><span>Last Name</span><input type="text" id="lastName" class="caps" autocomplete="family-name" required></label>
+          <label class="field"><span>First Name</span><input type="text" id="firstName" class="caps" autocomplete="given-name" required></label>
+          <label class="field"><span>Middle Name</span><input type="text" id="middleName" class="caps" autocomplete="additional-name"></label>
+          <label class="field"><span>Extension (Jr., III)</span><input type="text" id="extName" class="caps" maxlength="8"></label>
+        </div>
+
+        <div class="grid">
+          <label class="field"><span>Birthdate</span><input type="date" id="birthdate" required></label>
+          <label class="field"><span>Age (auto)</span><input type="number" id="age" readonly tabindex="-1"></label>
+        </div>
+
+        <p class="label">Sex</p>
+        <div class="choices">
+          <label class="pill"><input type="radio" name="sex" value="Male" required><span>Male</span></label>
+          <label class="pill"><input type="radio" name="sex" value="Female"><span>Female</span></label>
+        </div>
+
+        <div class="grid">
+          <label class="field"><span>Place of Birth (Municipality/City)</span><input type="text" id="pob" class="caps" required></label>
+          <label class="field"><span>Religion</span><input type="text" id="religion" class="caps"></label>
+          <label class="field"><span>Mother Tongue</span><input type="text" id="tongue" class="caps" required></label>
+        </div>
+
+        <p class="label">Belonging to any Indigenous Peoples (IP) Community?</p>
+        <div class="choices">
+          <label class="pill"><input type="radio" name="ip" value="Yes" required><span>Yes</span></label>
+          <label class="pill"><input type="radio" name="ip" value="No"><span>No</span></label>
+        </div>
+        <label class="field" id="ipBox" hidden><span>If yes, please specify</span>
+          <input type="text" id="ipSpecify" class="caps" required></label>
+
+        <p class="label">Is your family a beneficiary of 4Ps?</p>
+        <div class="choices">
+          <label class="pill"><input type="radio" name="fourps" value="Yes" required><span>Yes</span></label>
+          <label class="pill"><input type="radio" name="fourps" value="No"><span>No</span></label>
+        </div>
+        <label class="field" id="fourpsBox" hidden><span>4Ps Household ID Number</span>
+          <input type="text" id="fourpsId" class="caps" required></label>
+      </section>
+
+      <!-- STEP 3: address -->
+      <section class="step" data-title="Address" hidden>
+        <h2>3. Address</h2>
+
+        <h3>Current Address</h3>
+        <div class="grid">
+          <label class="field"><span>House No.</span><input type="text" id="cHouse" class="caps"></label>
+          <label class="field"><span>Sitio/Street Name</span><input type="text" id="cStreet" class="caps"></label>
+          <label class="field"><span>Barangay</span><input type="text" id="cBrgy" class="caps" required></label>
+          <label class="field"><span>Municipality/City</span><input type="text" id="cCity" class="caps" required></label>
+          <label class="field"><span>Province</span><input type="text" id="cProv" class="caps" required></label>
+          <label class="field"><span>Country</span><input type="text" id="cCountry" class="caps" value="PHILIPPINES" required></label>
+          <label class="field"><span>Zip Code</span><input type="text" id="cZip" inputmode="numeric" maxlength="4" pattern="\d{4}" title="4-digit zip code" required></label>
+        </div>
+
+        <h3>Permanent Address</h3>
+        <p class="label">Same with your Current Address?</p>
+        <div class="choices">
+          <label class="pill"><input type="radio" name="sameAddr" value="Yes" checked><span>Yes</span></label>
+          <label class="pill"><input type="radio" name="sameAddr" value="No"><span>No</span></label>
+        </div>
+
+        <div id="permBox" class="grid" hidden>
+          <label class="field"><span>House No.</span><input type="text" id="pHouse" class="caps"></label>
+          <label class="field"><span>Sitio/Street Name</span><input type="text" id="pStreet" class="caps"></label>
+          <label class="field"><span>Barangay</span><input type="text" id="pBrgy" class="caps" required></label>
+          <label class="field"><span>Municipality/City</span><input type="text" id="pCity" class="caps" required></label>
+          <label class="field"><span>Province</span><input type="text" id="pProv" class="caps" required></label>
+          <label class="field"><span>Country</span><input type="text" id="pCountry" class="caps" value="PHILIPPINES" required></label>
+          <label class="field"><span>Zip Code</span><input type="text" id="pZip" inputmode="numeric" maxlength="4" pattern="\d{4}" title="4-digit zip code" required></label>
+        </div>
+      </section>
+
+      <!-- STEP 4: parents -->
+      <section class="step" data-title="Parents / Guardian" hidden>
+        <h2>4. Parent's / Guardian's Information</h2>
+        <p class="hint">Put at least one contact number so the school can reach you.</p>
+
+        <h3>Father's Name</h3>
+        <div class="grid">
+          <label class="field"><span>Last Name</span><input type="text" id="fLast" class="caps"></label>
+          <label class="field"><span>First Name</span><input type="text" id="fFirst" class="caps"></label>
+          <label class="field"><span>Middle Name</span><input type="text" id="fMid" class="caps"></label>
+          <label class="field"><span>Contact Number</span><input type="tel" id="fContact" pattern="[0-9+\- ]{7,15}" title="Numbers only please"></label>
+        </div>
+
+        <h3>Mother's Maiden Name</h3>
+        <div class="grid">
+          <label class="field"><span>Last Name</span><input type="text" id="mLast" class="caps"></label>
+          <label class="field"><span>First Name</span><input type="text" id="mFirst" class="caps"></label>
+          <label class="field"><span>Middle Name</span><input type="text" id="mMid" class="caps"></label>
+          <label class="field"><span>Contact Number</span><input type="tel" id="mContact" pattern="[0-9+\- ]{7,15}" title="Numbers only please"></label>
+        </div>
+
+        <h3>Legal Guardian's Name (if any)</h3>
+        <div class="grid">
+          <label class="field"><span>Last Name</span><input type="text" id="gLast" class="caps"></label>
+          <label class="field"><span>First Name</span><input type="text" id="gFirst" class="caps"></label>
+          <label class="field"><span>Middle Name</span><input type="text" id="gMid" class="caps"></label>
+          <label class="field"><span>Contact Number</span><input type="tel" id="gContact" pattern="[0-9+\- ]{7,15}" title="Numbers only please"></label>
+        </div>
+      </section>
+
+      <!-- STEP 5: SNEd -->
+      <section class="step" data-title="Special Needs Education" hidden>
+        <h2>5. Special Needs Education Program</h2>
+        <p class="label">Is the Learner under the Special Needs Education Program?</p>
+        <div class="choices">
+          <label class="pill"><input type="radio" name="sned" value="Yes" required><span>Yes</span></label>
+          <label class="pill"><input type="radio" name="sned" value="No"><span>No</span></label>
+        </div>
+
+        <div id="snedBox" hidden>
+          <p class="hint">If Yes, check only 1, either from a1 or a2.</p>
+
+          <h3>a1. With Diagnosis from Licensed Medical Specialist</h3>
+          <div class="choices wrap">
+            <label class="pill"><input type="radio" name="diag" value="ADHD" required><span>ADHD</span></label>
+            <label class="pill"><input type="radio" name="diag" value="Autism Spectrum Disorder"><span>Autism Spectrum Disorder</span></label>
+            <label class="pill"><input type="radio" name="diag" value="Cerebral Palsy"><span>Cerebral Palsy</span></label>
+            <label class="pill"><input type="radio" name="diag" value="Emotional-Behavior Disorder"><span>Emotional-Behavior Disorder</span></label>
+            <label class="pill"><input type="radio" name="diag" value="Hearing Impairment"><span>Hearing Impairment</span></label>
+            <label class="pill"><input type="radio" name="diag" value="Intellectual Disability"><span>Intellectual Disability</span></label>
+            <label class="pill"><input type="radio" name="diag" value="Learning Disability"><span>Learning Disability</span></label>
+            <label class="pill"><input type="radio" name="diag" value="Multiple Disabilities"><span>Multiple Disabilities</span></label>
+            <label class="pill"><input type="radio" name="diag" value="Orthopedic/Physical Handicap"><span>Orthopedic/Physical Handicap</span></label>
+            <label class="pill"><input type="radio" name="diag" value="Speech/Language Disorder"><span>Speech/Language Disorder</span></label>
+            <label class="pill"><input type="radio" name="diag" value="Special Health Problem - Cancer"><span>Special Health Problem: Cancer</span></label>
+            <label class="pill"><input type="radio" name="diag" value="Special Health Problem - Non-Cancer"><span>Special Health Problem: Non-Cancer</span></label>
+            <label class="pill"><input type="radio" name="diag" value="Visual Impairment - Blind"><span>Visual Impairment: Blind</span></label>
+            <label class="pill"><input type="radio" name="diag" value="Visual Impairment - Low Vision"><span>Visual Impairment: Low Vision</span></label>
+          </div>
+
+          <h3>a2. With Manifestations</h3>
+          <div class="choices wrap">
+            <label class="pill"><input type="radio" name="diag" value="Difficulty in Applying Knowledge"><span>Difficulty in Applying Knowledge</span></label>
+            <label class="pill"><input type="radio" name="diag" value="Difficulty in Communicating"><span>Difficulty in Communicating</span></label>
+            <label class="pill"><input type="radio" name="diag" value="Difficulty in Displaying Interpersonal Behavior"><span>Difficulty in Displaying Interpersonal Behavior</span></label>
+            <label class="pill"><input type="radio" name="diag" value="Difficulty in Hearing"><span>Difficulty in Hearing</span></label>
+            <label class="pill"><input type="radio" name="diag" value="Difficulty in Mobility"><span>Difficulty in Mobility</span></label>
+            <label class="pill"><input type="radio" name="diag" value="Difficulty in Performing Adaptive Skills"><span>Difficulty in Performing Adaptive Skills</span></label>
+            <label class="pill"><input type="radio" name="diag" value="Difficulty in Remembering/Concentrating"><span>Difficulty in Remembering, Concentrating, Paying Attention</span></label>
+            <label class="pill"><input type="radio" name="diag" value="Difficulty in Seeing"><span>Difficulty in Seeing</span></label>
+          </div>
+
+          <p class="label">Does the Learner have a PWD ID?</p>
+          <div class="choices">
+            <label class="pill"><input type="radio" name="pwd" value="Yes" required><span>Yes</span></label>
+            <label class="pill"><input type="radio" name="pwd" value="No"><span>No</span></label>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 6: returning / transfer -->
+      <section class="step" data-title="Previous School" hidden>
+        <h2>6. Returning Learner (Balik-Aral) / Transferee</h2>
+        <p class="hint">Only fill this out if you're a returning learner or transferring from another school. Incoming Grade 11 from Grade 10? Put your Grade 10 school here.</p>
+        <div class="grid">
+          <label class="field"><span>Last Grade Level Completed</span><input type="text" id="lastGrade" class="caps"></label>
+          <label class="field"><span>Last School Year Completed</span><input type="text" id="lastSY" placeholder="2025-2026"></label>
+          <label class="field wide"><span>Last School Attended</span><input type="text" id="lastSchool" class="caps"></label>
+          <label class="field"><span>School ID (6 digits)</span><input type="text" id="schoolId" inputmode="numeric" maxlength="6" pattern="\d{6}" title="School ID is 6 digits"></label>
+        </div>
+      </section>
+
+      <!-- STEP 7: SHS (skipped when Non-Graded) -->
+      <section class="step" data-title="Senior High School" data-only="graded" hidden>
+        <h2>7. For Learner in Senior High School</h2>
+
+        <p class="label">Semester</p>
+        <div class="choices">
+          <label class="pill"><input type="radio" name="sem" value="1st" required><span>1st</span></label>
+          <label class="pill"><input type="radio" name="sem" value="2nd"><span>2nd</span></label>
+        </div>
+
+        <div class="grid">
+          <label class="field"><span>Track</span>
+            <select id="track" required>
+              <option value="">-- choose --</option>
+              <option>Academic</option>
+              <option>Technical-Vocational-Livelihood (TVL)</option>
+              <option>Sports</option>
+              <option>Arts and Design</option>
+            </select></label>
+          <label class="field"><span>Strand</span>
+            <select id="strand" required>
+              <option value="">-- choose --</option>
+              <option>STEM</option>
+              <option>ABM</option>
+              <option>HUMSS</option>
+              <option>GAS</option>
+              <option>TVL - ICT</option>
+              <option>TVL - Home Economics</option>
+              <option>Other</option>
+            </select></label>
+        </div>
+      </section>
+
+      <!-- STEP 8: review + certify -->
+      <section class="step" data-title="Review & Submit" hidden>
+        <h2>Review &amp; Submit</h2>
+        <p class="hint">Check your details first. Press Back if you need to fix something.</p>
+        <dl id="reviewList" class="review"></dl>
+
+        <label class="check">
+          <input type="checkbox" id="certify" required>
+          <span>I hereby certify that the above information given are true and correct to the best of my knowledge and I allow the Department of Education to use my child's details to create and/or update his/her learner profile in the Learner Information System.</span>
+        </label>
+        <p class="hint">The information herein shall be treated as confidential in compliance with the Data Privacy Act of 2012.</p>
+
+        <div class="grid">
+          <label class="field"><span>Printed Name of Parent/Guardian</span><input type="text" id="parentSign" class="caps" required></label>
+          <label class="field"><span>Date</span><input type="date" id="signDate" required></label>
+        </div>
+      </section>
+
+      <p class="error" id="formError" role="alert"></p>
+
+      <div class="nav">
+        <button type="button" class="btn ghost" id="backBtn">← Back</button>
+        <button type="button" class="btn" id="nextBtn">Next →</button>
+        <button type="submit" class="btn gold" id="submitBtn" hidden>Submit Enrollment ✔</button>
+      </div>
+    </form>
+  </main>
+
+  <!-- success screen -->
+  <main class="card success" id="successCard" hidden>
+    <div class="checkmark"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M14 27 l8 8 l16 -17"/></svg></div>
+    <h2>Enrollment Submitted!</h2>
+    <p>Your form was sent to the school registrar. Please save your reference number:</p>
+    <p class="refno" id="refNo">—</p>
+    <p class="hint">Bring this number (and your documents, like your PSA birth certificate and report card) to the registrar's office for verification.</p>
+    <div class="nav">
+      <button class="btn ghost" id="printBtn" type="button">Print copy</button>
+      <button class="btn" id="againBtn" type="button">Enroll another learner</button>
+    </div>
+  </main>
+
+  <footer>
+    <p>© <span id="year"></span> Don Jose Ynares Memorial National Senior High School</p>
+    <p><a href="registrar.html">Registrar login</a></p>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

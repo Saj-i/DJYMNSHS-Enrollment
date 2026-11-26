@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0b5d34">
+  <title>Registrar Portal | Don Jose Ynares Memorial NSHS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="bubbles" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <header class="top">
+    <img src="logo.png" alt="School logo" class="logo" onerror="this.style.display='none'">
+    <div>
+      <p class="small-title">Authorized personnel only</p>
+      <h1>Registrar Portal</h1>
+      <p class="tagline">Don Jose Ynares Memorial National Senior High School</p>
+    </div>
+  </header>
+
+  <!-- ===== LOGIN ===== -->
+  <main class="card login-card" id="loginView">
+    <div class="lock">🔒</div>
+    <h2>Registrar Login</h2>
+    <p class="hint">Only the school registrar can open the enrollment records.</p>
+
+    <div class="banner" id="demoBanner" hidden>
+      <b>Demo mode.</b> Firebase is not set up yet, so this is only for testing (data stays in this browser and is NOT secure).<br>
+      Email: <code>registrar@demo.com</code> · Password: <code>demo1234</code>
+    </div>
+
+    <form id="loginForm">
+      <label class="field"><span>Email</span>
+        <input type="text" id="email" autocomplete="username" inputmode="email" required></label>
+      <label class="field"><span>Password</span>
+        <input type="password" id="password" autocomplete="current-password" required
+               style="width:100%;font-size:16px;padding:12px 14px;border:2px solid #d3ddd7;border-radius:12px"></label>
+      <p class="error" id="loginError" role="alert"></p>
+      <button class="btn" type="submit" id="loginBtn">Log in</button>
+    </form>
+    <p class="hint" style="margin-top:16px"><a href="index.html">← Back to enrollment form</a></p>
+  </main>
+
+  <!-- ===== DASHBOARD ===== -->
+  <main class="card wide-card" id="dashView" hidden>
+    <div class="bar">
+      <h2>Enrollment Records</h2>
+      <div>
+        <button class="btn small ghost" id="refreshBtn" type="button">⟳ Refresh</button>
+        <button class="btn small" id="csvBtn" type="button">⬇ Export CSV</button>
+        <button class="btn small danger" id="logoutBtn" type="button">Log out</button>
+      </div>
+    </div>
+
+    <div class="banner" id="demoBanner2" hidden>Demo mode: showing records saved in this browser only.</div>
+
+    <div class="stats">
+      <div class="stat"><b id="statTotal">0</b><span>Total submissions</span></div>
+      <div class="stat"><b id="statPending">0</b><span>Pending</span></div>
+      <div class="stat"><b id="statEnrolled">0</b><span>Enrolled</span></div>
+      <div class="stat"><b id="statG12">0</b><span>Grade 12 / Grade 11</span></div>
+    </div>
+
+    <div class="tools">
+      <label class="field"><span>Search (name, LRN, ref no.)</span>
+        <input type="text" id="search" placeholder="Type to search..."></label>
+      <label class="field"><span>Grade</span>
+        <select id="filterGrade">
+          <option value="">All</option>
+          <option value="11">Grade 11</option>
+          <option value="12">Grade 12</option>
+          <option value="Non-Graded">Non-Graded</option>
+        </select></label>
+      <label class="field"><span>Status</span>
+        <select id="filterStatus">
+          <option value="">All</option>
+          <option>Pending</option>
+          <option>Enrolled</option>
+          <option>For Follow-up</option>
+        </select></label>
+    </div>
+
+    <p class="error" id="dashError" role="alert"></p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Ref No.</th><th>Learner</th><th>Grade / Strand</th><th>Submitted</th><th>Status</th><th></th></tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p class="empty" id="empty" hidden>No records found.</p>
+    </div>
+  </main>
+
+  <!-- ===== DETAILS POPUP ===== -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-box">
+      <div id="modalBody"></div>
+      <div class="modal-actions">
+        <button class="btn small" data-status="Enrolled" type="button">Mark Enrolled</button>
+        <button class="btn small gold" data-status="For Follow-up" type="button">For Follow-up</button>
+        <button class="btn small ghost" data-status="Pending" type="button">Set Pending</button>
+        <button class="btn small ghost" id="printRecord" type="button">Print</button>
+        <button class="btn small danger" id="deleteRecord" type="button">Delete</button>
+        <button class="btn small ghost" id="closeModal" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <footer><p>© <span id="year"></span> Don Jose Ynares Memorial National Senior High School</p></footer>
+
+  <script type="module" src="registrar.js"></script>
+</body>
+</html>
