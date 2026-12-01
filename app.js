@@ -54,13 +54,12 @@ function validateStep(stepEl) {
 
     if (!f.checkValidity()) {
       f.scrollIntoView({ behavior: "smooth", block: "center" });
-      f.reportValidity(); // browser shows the little message bubble
+      f.reportValidity();
       fail("Please check: " + fieldName(f));
       return false;
     }
   }
 
-  // extra checks that HTML can't do alone
   if (stepEl.dataset.title === "School Year & Grade") {
     if (Number($("syEnd").value) !== Number($("syStart").value) + 1) {
       fail("School year should be consecutive, like 2026 - 2027.");
@@ -83,7 +82,6 @@ function validateStep(stepEl) {
   return true;
 }
 
-// finds the label text of a field so the error says WHICH one is wrong
 function fieldName(f) {
   if (f.type === "radio") {
     const group = f.closest(".choices");
@@ -98,11 +96,10 @@ function fieldName(f) {
 function fail(msg) {
   $("formError").textContent = msg;
   $("formCard").classList.remove("shake");
-  void $("formCard").offsetWidth; // restart the animation
+  void $("formCard").offsetWidth;
   $("formCard").classList.add("shake");
 }
 
-// ===================== buttons =====================
 $("nextBtn").addEventListener("click", function () {
   const steps = activeSteps();
   if (!validateStep(steps[current])) return;
@@ -115,18 +112,14 @@ $("backBtn").addEventListener("click", function () {
   showStep();
 });
 
-// ===================== little features =====================
-
-// auto CAPITAL letters
 document.querySelectorAll(".caps").forEach(function (input) {
   input.addEventListener("input", function () {
     const pos = input.selectionStart;
     input.value = input.value.toUpperCase();
-    try { input.setSelectionRange(pos, pos); } catch (e) { /* ok lang */ }
+    try { input.setSelectionRange(pos, pos); } catch (e) {}
   });
 });
 
-// LRN: numbers only + counter
 $("lrn").addEventListener("input", function () {
   this.value = this.value.replace(/\D/g, "");
   if (this.value.length === 0) $("lrnMsg").textContent = "";
@@ -134,26 +127,23 @@ $("lrn").addEventListener("input", function () {
   else $("lrnMsg").textContent = "✔ good!";
 });
 
-// zip / school id / numbers only
 ["cZip", "pZip", "schoolId"].forEach(function (id) {
   $(id).addEventListener("input", function () {
     this.value = this.value.replace(/\D/g, "");
   });
 });
 
-// age calculator
-$("birthdate").max = new Date().toISOString().split("T")[0]; // no future birthdays
+$("birthdate").max = new Date().toISOString().split("T")[0];
 $("birthdate").addEventListener("change", function () {
   if (!this.value) { $("age").value = ""; return; }
   const born = new Date(this.value);
   const today = new Date();
   let age = today.getFullYear() - born.getFullYear();
   const m = today.getMonth() - born.getMonth();
-  if (m < 0 || (m === 0 && today.getDate() < born.getDate())) age--; // hindi pa birthday
+  if (m < 0 || (m === 0 && today.getDate() < born.getDate())) age--;
   $("age").value = age;
 });
 
-// show / hide extra boxes depending on the answer
 function watch(name, callback) {
   document.getElementsByName(name).forEach(function (r) {
     r.addEventListener("change", callback);
@@ -169,7 +159,6 @@ watch("fourps", function () { $("fourpsBox").hidden = radio("fourps") !== "Yes";
 watch("sameAddr", function () { $("permBox").hidden = radio("sameAddr") !== "No"; });
 watch("sned", function () { $("snedBox").hidden = radio("sned") !== "Yes"; });
 
-// today's date for the signature date
 function todayString() {
   const d = new Date();
   const mm = String(d.getMonth() + 1).padStart(2, "0");
@@ -179,7 +168,6 @@ function todayString() {
 $("signDate").value = todayString();
 $("year").textContent = new Date().getFullYear();
 
-// ===================== collecting all the data =====================
 function address(prefix) {
   return {
     house: val(prefix + "House"),
@@ -248,7 +236,6 @@ function collectData() {
   };
 }
 
-// ===================== review page =====================
 function buildReview() {
   const d = collectData();
   const list = $("reviewList");
@@ -280,7 +267,6 @@ function buildReview() {
   row("SNEd", d.sned === "Yes" ? "Yes — " + d.diagnosis : "No");
 }
 
-// ===================== submit =====================
 $("enrollForm").addEventListener("submit", async function (e) {
   e.preventDefault();
 
@@ -310,9 +296,8 @@ function showSuccess(refNo) {
   confetti();
 }
 
-// little confetti burst (green + gold, of course)
 function confetti() {
-  const colors = ["#d4a017", "#f5cf5a", "#138a4d", "#0b5d34", "#ffffff"];
+  const colors = ["#f2c200", "#ffe066", "#138a4d", "#0b5d34", "#ffffff"];
   for (let i = 0; i < 60; i++) {
     const piece = document.createElement("div");
     piece.className = "confetti";
@@ -328,5 +313,4 @@ function confetti() {
 $("printBtn").addEventListener("click", function () { window.print(); });
 $("againBtn").addEventListener("click", function () { location.reload(); });
 
-// start!
 showStep();

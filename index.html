@@ -9,7 +9,6 @@
 </head>
 <body>
 
-  <!-- floating gold bubbles in the background (just for design hehe) -->
   <div class="bubbles" aria-hidden="true">
     <span></span><span></span><span></span><span></span><span></span><span></span>
   </div>
@@ -25,7 +24,6 @@
 
   <main class="card" id="formCard">
 
-    <!-- progress -->
     <div class="progress-wrap">
       <div class="progress-text"><span id="stepLabel">Step 1 of 8</span><span id="stepTitle"></span></div>
       <div class="progress"><div class="progress-bar" id="bar"></div></div>
@@ -35,7 +33,6 @@
 
     <form id="enrollForm" novalidate>
 
-      <!-- STEP 1: school year + grade -->
       <section class="step" data-title="School Year & Grade">
         <h2>1. School Year &amp; Grade Level</h2>
 
@@ -65,7 +62,6 @@
         </div>
       </section>
 
-      <!-- STEP 2: learner info -->
       <section class="step" data-title="Learner Information" hidden>
         <h2>2. Learner's Personal Information</h2>
 
@@ -113,7 +109,6 @@
           <input type="text" id="fourpsId" class="caps" required></label>
       </section>
 
-      <!-- STEP 3: address -->
       <section class="step" data-title="Address" hidden>
         <h2>3. Address</h2>
 
@@ -146,7 +141,6 @@
         </div>
       </section>
 
-      <!-- STEP 4: parents -->
       <section class="step" data-title="Parents / Guardian" hidden>
         <h2>4. Parent's / Guardian's Information</h2>
         <p class="hint">Put at least one contact number so the school can reach you.</p>
@@ -176,7 +170,6 @@
         </div>
       </section>
 
-      <!-- STEP 5: SNEd -->
       <section class="step" data-title="Special Needs Education" hidden>
         <h2>5. Special Needs Education Program</h2>
         <p class="label">Is the Learner under the Special Needs Education Program?</p>
@@ -226,7 +219,6 @@
         </div>
       </section>
 
-      <!-- STEP 6: returning / transfer -->
       <section class="step" data-title="Previous School" hidden>
         <h2>6. Returning Learner (Balik-Aral) / Transferee</h2>
         <p class="hint">Only fill this out if you're a returning learner or transferring from another school. Incoming Grade 11 from Grade 10? Put your Grade 10 school here.</p>
@@ -238,7 +230,6 @@
         </div>
       </section>
 
-      <!-- STEP 7: SHS (skipped when Non-Graded) -->
       <section class="step" data-title="Senior High School" data-only="graded" hidden>
         <h2>7. For Learner in Senior High School</h2>
 
@@ -265,7 +256,6 @@
         </div>
       </section>
 
-      <!-- STEP 8: review + certify -->
       <section class="step" data-title="Review & Submit" hidden>
         <h2>Review &amp; Submit</h2>
         <p class="hint">Check your details first. Press Back if you need to fix something.</p>
@@ -293,7 +283,6 @@
     </form>
   </main>
 
-  <!-- success screen -->
   <main class="card success" id="successCard" hidden>
     <div class="checkmark"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M14 27 l8 8 l16 -17"/></svg></div>
     <h2>Enrollment Submitted!</h2>
@@ -307,6 +296,7 @@
   </main>
 
   <footer>
+    <p class="motto">Dunong. Dangal. Tatak Don Joseian!</p>
     <p>© <span id="year"></span> Don Jose Ynares Memorial National Senior High School</p>
     <p><a href="registrar.html">Registrar Login</a></p>
   </footer>

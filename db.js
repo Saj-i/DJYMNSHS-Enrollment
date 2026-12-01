@@ -20,7 +20,7 @@ async function loadFirebase() {
 }
 
 function makeRefNo() {
-  // no confusing letters like O, 0, I, 1
+
   const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   let code = "";
   for (let i = 0; i < 5; i++) {
@@ -29,7 +29,6 @@ function makeRefNo() {
   return "DJY-" + new Date().getFullYear() + "-" + code;
 }
 
-// ---------- STUDENT SIDE: save the form ----------
 export async function saveEnrollment(data) {
   data.refNo = makeRefNo();
   data.status = "Pending";
@@ -40,7 +39,6 @@ export async function saveEnrollment(data) {
   return data.refNo;
 }
 
-// ---------- REGISTRAR SIDE: login ----------
 export async function login(email, password) {
   const f = await loadFirebase();
   await f.auth.signInWithEmailAndPassword(f.authInst, email, password);
@@ -51,13 +49,11 @@ export async function logout() {
   await f.auth.signOut(f.authInst);
 }
 
-// calls callback(user) every time login state changes (user = null if logged out)
 export async function onAuth(callback) {
   const f = await loadFirebase();
   f.auth.onAuthStateChanged(f.authInst, callback);
 }
 
-// ---------- REGISTRAR SIDE: read / update / delete ----------
 export async function listEnrollments() {
   const f = await loadFirebase();
   const q = f.fs.query(f.fs.collection(f.db, COLLECTION), f.fs.orderBy("createdAtMs", "desc"));

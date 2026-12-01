@@ -1,17 +1,12 @@
-// ==============================================================
-//  registrar.js - login + dashboard for the school registrar
-// ==============================================================
-
 import * as db from "./db.js";
 
 const $ = function (id) { return document.getElementById(id); };
 
-let records = [];     // all records from the database
-let openId = null;    // which record is open in the popup
+let records = [];
+let openId = null;
 
 $("year").textContent = new Date().getFullYear();
 
-// ===================== login / logout =====================
 $("loginForm").addEventListener("submit", async function (e) {
   e.preventDefault();
   $("loginError").textContent = "";
@@ -20,7 +15,7 @@ $("loginForm").addEventListener("submit", async function (e) {
 
   try {
     await db.login($("email").value.trim(), $("password").value);
-    // onAuth below will switch the screen for us
+
   } catch (err) {
     console.error(err);
     $("loginError").textContent = loginMessage(err);
@@ -30,7 +25,6 @@ $("loginForm").addEventListener("submit", async function (e) {
   $("loginBtn").textContent = "Log in";
 });
 
-// turns firebase error codes into normal sentences
 function loginMessage(err) {
   const code = err && err.code ? err.code : "";
   if (code === "auth/unauthorized-domain") return "This website's domain isn't allowed yet. Add it in Firebase: Authentication → Settings → Authorized domains.";
@@ -47,7 +41,6 @@ $("logoutBtn").addEventListener("click", async function () {
   location.reload();
 });
 
-// this runs when the page opens and whenever login changes
 db.onAuth(function (user) {
   if (user) {
     $("loginView").hidden = true;
@@ -62,7 +55,6 @@ db.onAuth(function (user) {
   $("loginError").textContent = "Can't connect to Firebase. Check firebase-config.js and your internet.";
 });
 
-// ===================== loading + showing records =====================
 async function loadRecords() {
   $("dashError").textContent = "";
   try {
@@ -103,7 +95,7 @@ function filtered() {
 }
 
 function render() {
-  // stats
+
   $("statTotal").textContent = records.length;
   $("statPending").textContent = records.filter(function (r) { return r.status === "Pending"; }).length;
   $("statEnrolled").textContent = records.filter(function (r) { return r.status === "Enrolled"; }).length;
@@ -111,7 +103,6 @@ function render() {
   const g12 = records.filter(function (r) { return String(r.grade) === "12"; }).length;
   $("statG12").textContent = g12 + " / " + g11;
 
-  // table
   const list = filtered();
   const body = $("rows");
   body.innerHTML = "";
@@ -156,7 +147,6 @@ function render() {
   $(id).addEventListener("input", render);
 });
 
-// ===================== details popup =====================
 function addressText(a) {
   if (!a) return "";
   return [a.house, a.street, a.barangay, a.city, a.province, a.country, a.zip]
@@ -262,13 +252,12 @@ function closeModal() {
 }
 $("closeModal").addEventListener("click", closeModal);
 $("modal").addEventListener("click", function (e) {
-  if (e.target === $("modal")) closeModal(); // click the dark part to close
+  if (e.target === $("modal")) closeModal();
 });
 document.addEventListener("keydown", function (e) {
   if (e.key === "Escape") closeModal();
 });
 
-// change status buttons
 document.querySelectorAll("[data-status]").forEach(function (btn) {
   btn.addEventListener("click", async function () {
     if (!openId) return;
@@ -296,7 +285,6 @@ $("deleteRecord").addEventListener("click", async function () {
 
 $("printRecord").addEventListener("click", function () { window.print(); });
 
-// ===================== export to CSV (opens in Excel) =====================
 $("csvBtn").addEventListener("click", function () {
   const list = filtered();
   if (list.length === 0) { alert("Nothing to export."); return; }
@@ -307,7 +295,7 @@ $("csvBtn").addEventListener("click", function () {
 
   function safe(v) {
     let s = String(v === undefined || v === null ? "" : v);
-    // stops Excel from running formulas that start with = + - @
+
     if (/^[=+\-@]/.test(s)) s = "'" + s;
     return '"' + s.replace(/"/g, '""') + '"';
   }
