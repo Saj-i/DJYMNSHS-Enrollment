@@ -1,14 +1,5 @@
 rules_version = '2';
 
-// ==============================================================
-//  Paste this in Firebase Console -> Firestore Database -> Rules
-//  then press Publish.
-//
-//  What it does:
-//   - anyone can SUBMIT an enrollment (students / parents)
-//   - NOBODY can read, edit, or delete except the registrar account
-// ==============================================================
-
 service cloud.firestore {
   match /databases/{database}/documents {
 
