@@ -1,14 +1,7 @@
-// ==============================================================
-//  db.js  -  handles saving + loading enrollments and the login
-//  Both index.html (student) and registrar.html use this file.
-//  It talks to Firebase (the online database).
-// ==============================================================
-
 import { firebaseConfig } from "./firebase-config.js";
 
 const COLLECTION = "enrollments";
 
-// ---------- load firebase only when we need it ----------
 let fb = null;
 async function loadFirebase() {
   if (fb) return fb;
@@ -26,7 +19,6 @@ async function loadFirebase() {
   return fb;
 }
 
-// ---------- make a reference number like DJY-2026-K7P4Q ----------
 function makeRefNo() {
   // no confusing letters like O, 0, I, 1
   const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
