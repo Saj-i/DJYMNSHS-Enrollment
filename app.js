@@ -1,13 +1,7 @@
-// ==============================================================
-//  app.js - the student enrollment form (step by step)
-// ==============================================================
-
 import { saveEnrollment } from "./db.js";
 
-// ----- little helpers so my code is shorter -----
 const $ = function (id) { return document.getElementById(id); };
 
-// gets the checked radio value ("" if wala pang pinili)
 function radio(name) {
   const picked = document.querySelector('input[name="' + name + '"]:checked');
   return picked ? picked.value : "";
@@ -18,9 +12,8 @@ function val(id) {
 }
 
 const allSteps = Array.from(document.querySelectorAll(".step"));
-let current = 0; // index inside the list of ACTIVE steps
+let current = 0;
 
-// some steps get skipped (ex: SHS step when Non-Graded)
 function activeSteps() {
   return allSteps.filter(function (s) {
     if (s.dataset.only === "graded" && radio("gradeType") === "Non-Graded") return false;
@@ -28,7 +21,6 @@ function activeSteps() {
   });
 }
 
-// ===================== showing the steps =====================
 function showStep() {
   const steps = activeSteps();
   if (current > steps.length - 1) current = steps.length - 1;
@@ -37,7 +29,6 @@ function showStep() {
   const now = steps[current];
   now.hidden = false;
 
-  // progress bar + labels
   $("stepLabel").textContent = "Step " + (current + 1) + " of " + steps.length;
   $("stepTitle").textContent = now.dataset.title;
   $("bar").style.width = ((current + 1) / steps.length * 100) + "%";
@@ -54,12 +45,10 @@ function showStep() {
   $("formCard").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-// ===================== validation =====================
 function validateStep(stepEl) {
   const fields = stepEl.querySelectorAll("input, select");
 
   for (const f of fields) {
-    // skip hidden stuff (ex: the 4Ps box when they said No)
     if (f.offsetParent === null && f.type !== "radio") continue;
     if (f.type === "radio" && f.closest("[hidden]")) continue;
 
