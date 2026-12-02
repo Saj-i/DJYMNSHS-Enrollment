@@ -280,6 +280,7 @@ $("deleteRecord").addEventListener("click", async function () {
     closeModal();
     await loadRecords();
   } catch (err) {
+    console.error(err);
     alert("Hindi na-delete. Try again.");
   }
 });

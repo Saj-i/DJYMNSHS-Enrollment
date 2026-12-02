@@ -86,8 +86,12 @@ export async function updateStatus(id, status) {
 
 export async function deleteEnrollment(id, lrn) {
   const f = await loadFirebase();
-  const batch = f.fs.writeBatch(f.db);
-  batch.delete(f.fs.doc(f.db, COLLECTION, id));
-  if (lrn) batch.delete(f.fs.doc(f.db, LRN_COLLECTION, lrn));
-  await batch.commit();
+  await f.fs.deleteDoc(f.fs.doc(f.db, COLLECTION, id));
+  if (lrn) {
+    try {
+      await f.fs.deleteDoc(f.fs.doc(f.db, LRN_COLLECTION, lrn));
+    } catch (err) {
+      console.error(err);
+    }
+  }
 }
