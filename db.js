@@ -30,26 +30,40 @@ function makeRefNo() {
   return "DJY-" + new Date().getFullYear() + "-" + code;
 }
 
+function lrnUsedError() {
+  const e = new Error("LRN already used");
+  e.code = "lrn-used";
+  return e;
+}
+
+async function lrnTaken(f, lrn) {
+  try {
+    const snap = await f.fs.getDoc(f.fs.doc(f.db, LRN_COLLECTION, lrn));
+    return snap.exists();
+  } catch (err) {
+    console.error(err);
+    return false;
+  }
+}
+
 export async function saveEnrollment(data) {
   data.refNo = makeRefNo();
   data.status = "Pending";
   data.createdAtMs = Date.now();
 
   const f = await loadFirebase();
+  if (data.lrn && (await lrnTaken(f, data.lrn))) throw lrnUsedError();
+
   const batch = f.fs.writeBatch(f.db);
   batch.set(f.fs.doc(f.fs.collection(f.db, COLLECTION)), data);
   if (data.lrn) {
-    batch.set(f.fs.doc(f.db, LRN_COLLECTION, data.lrn), { refNo: data.refNo, createdAtMs: data.createdAtMs });
+    batch.set(f.fs.doc(f.db, LRN_COLLECTION, data.lrn), { createdAtMs: data.createdAtMs });
   }
 
   try {
     await batch.commit();
   } catch (err) {
-    if (data.lrn && err.code === "permission-denied") {
-      const used = new Error("LRN already used");
-      used.code = "lrn-used";
-      throw used;
-    }
+    if (data.lrn && (await lrnTaken(f, data.lrn))) throw lrnUsedError();
     throw err;
   }
   return data.refNo;
