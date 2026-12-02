@@ -282,7 +282,15 @@ $("enrollForm").addEventListener("submit", async function (e) {
     showSuccess(refNo);
   } catch (err) {
     console.error(err);
-    fail("Hindi na-send. Check your internet and try again.");
+    if (err.code === "lrn-used") {
+      current = 0;
+      showStep();
+      $("lrnMsg").textContent = "This LRN is already used.";
+      $("lrn").focus();
+      fail("This LRN is already used. Check the number, or ask the registrar.");
+    } else {
+      fail("Hindi na-send. Check your internet and try again.");
+    }
     btn.disabled = false;
     btn.textContent = "Submit Enrollment ✔";
   }

@@ -275,7 +275,8 @@ $("deleteRecord").addEventListener("click", async function () {
   if (!openId) return;
   if (!confirm("Delete this record forever? This can't be undone.")) return;
   try {
-    await db.deleteEnrollment(openId);
+    const rec = records.find(function (x) { return x.id === openId; });
+    await db.deleteEnrollment(openId, rec ? rec.lrn : "");
     closeModal();
     await loadRecords();
   } catch (err) {

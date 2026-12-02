@@ -12,5 +12,14 @@ service cloud.firestore {
       allow read, update, delete: if request.auth != null
                     && request.auth.token.email == 'registrar@djymnshs.com';
     }
+
+    match /lrns/{lrn} {
+
+      allow create: if lrn.matches('^[0-9]{12}$')
+                    && request.resource.data.keys().hasOnly(['refNo', 'createdAtMs']);
+
+      allow read, delete: if request.auth != null
+                    && request.auth.token.email == 'registrar@djymnshs.com';
+    }
   }
 }

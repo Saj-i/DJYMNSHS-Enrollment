@@ -1,6 +1,7 @@
 import { firebaseConfig } from "./firebase-config.js";
 
 const COLLECTION = "enrollments";
+const LRN_COLLECTION = "lrns";
 
 let fb = null;
 async function loadFirebase() {
@@ -35,7 +36,22 @@ export async function saveEnrollment(data) {
   data.createdAtMs = Date.now();
 
   const f = await loadFirebase();
-  await f.fs.addDoc(f.fs.collection(f.db, COLLECTION), data);
+  const batch = f.fs.writeBatch(f.db);
+  batch.set(f.fs.doc(f.fs.collection(f.db, COLLECTION)), data);
+  if (data.lrn) {
+    batch.set(f.fs.doc(f.db, LRN_COLLECTION, data.lrn), { refNo: data.refNo, createdAtMs: data.createdAtMs });
+  }
+
+  try {
+    await batch.commit();
+  } catch (err) {
+    if (data.lrn && err.code === "permission-denied") {
+      const used = new Error("LRN already used");
+      used.code = "lrn-used";
+      throw used;
+    }
+    throw err;
+  }
   return data.refNo;
 }
 
@@ -68,7 +84,10 @@ export async function updateStatus(id, status) {
   await f.fs.updateDoc(f.fs.doc(f.db, COLLECTION, id), { status: status });
 }
 
-export async function deleteEnrollment(id) {
+export async function deleteEnrollment(id, lrn) {
   const f = await loadFirebase();
-  await f.fs.deleteDoc(f.fs.doc(f.db, COLLECTION, id));
+  const batch = f.fs.writeBatch(f.db);
+  batch.delete(f.fs.doc(f.db, COLLECTION, id));
+  if (lrn) batch.delete(f.fs.doc(f.db, LRN_COLLECTION, lrn));
+  await batch.commit();
 }
