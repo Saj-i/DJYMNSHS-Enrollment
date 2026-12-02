@@ -289,7 +289,11 @@ $("enrollForm").addEventListener("submit", async function (e) {
       $("lrn").focus();
       fail("This LRN is already used. Check the number, or ask the registrar.");
     } else {
-      fail("Hindi na-send. Check your internet and try again.");
+      const code = err && err.code ? err.code : "";
+      const offline = !navigator.onLine || code === "unavailable" || code === "deadline-exceeded";
+      fail(offline
+        ? "Hindi na-send. Check your internet and try again."
+        : "Hindi na-send (" + (code || "error") + "). Subukan ulit, o ipakita ito sa registrar.");
     }
     btn.disabled = false;
     btn.textContent = "Submit Enrollment ✔";

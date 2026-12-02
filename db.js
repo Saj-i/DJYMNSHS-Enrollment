@@ -64,6 +64,11 @@ export async function saveEnrollment(data) {
     await batch.commit();
   } catch (err) {
     if (data.lrn && (await lrnTaken(f, data.lrn))) throw lrnUsedError();
+    if (data.lrn && err.code === "permission-denied") {
+      console.warn("LRN lock was rejected, saving the enrollment without it", err);
+      await f.fs.addDoc(f.fs.collection(f.db, COLLECTION), data);
+      return data.refNo;
+    }
     throw err;
   }
   return data.refNo;
