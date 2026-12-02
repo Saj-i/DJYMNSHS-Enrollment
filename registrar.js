@@ -283,7 +283,138 @@ $("deleteRecord").addEventListener("click", async function () {
   }
 });
 
-$("printRecord").addEventListener("click", function () { window.print(); });
+function esc(s) {
+  return String(s === undefined || s === null ? "" : s).replace(/[&<>"']/g, function (ch) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[ch];
+  });
+}
+
+function bx(text, n) {
+  const chars = Array.from(String(text || "").toUpperCase());
+  let h = "";
+  for (let i = 0; i < n; i++) h += "<i>" + esc(chars[i] || "") + "</i>";
+  return "<span class=\"bx\">" + h + "</span>";
+}
+
+function cb(on) {
+  return "<i class=\"cb\">" + (on ? "✔" : "") + "</i>";
+}
+
+function fc(label, value, width) {
+  return "<td" + (width ? " style=\"width:" + width + "\"" : "") + "><small>" + label + "</small><b>" + esc(value) + "</b></td>";
+}
+
+function addrTable(a) {
+  a = a || {};
+  return "<table class=\"g\"><tr>" +
+    fc("House No.", a.house, "22%") + fc("Sitio/Street Name", a.street, "38%") + fc("Barangay", a.barangay, "40%") +
+    "</tr></table><table class=\"g\"><tr>" +
+    fc("Municipality/City", a.city, "30%") + fc("Province", a.province, "25%") + fc("Country", a.country, "30%") + fc("Zip Code", a.zip, "15%") +
+    "</tr></table>";
+}
+
+function personRows(title, p) {
+  p = p || {};
+  return "<tr><th colspan=\"4\">" + title + "</th></tr><tr>" +
+    fc("Last Name", p.last) + fc("First Name", p.first) + fc("Middle Name", p.middle) + fc("Contact Number", p.contact) + "</tr>";
+}
+
+function sheetHtml(r) {
+  const l = r.learner || {};
+  const t = r.returning || {};
+  const s = r.shs || {};
+  const dg = r.diagnosis || "";
+  const graded = r.gradeType === "Graded";
+  const sy = String(r.schoolYear || "").split("-");
+  const bd = String(l.birthdate || "").split("-");
+  const o = function (label, v) { return "<div>" + cb(dg === v) + " " + label + "</div>"; };
+
+  const page1 =
+    "<div class=\"pg\">" +
+    "<div class=\"sh-top\"><span>(Enclosure No. 1 to DepEd Memorandum No. <u>&nbsp;032&nbsp;</u>, s. 2024)</span>" +
+    "<span class=\"sh-rev\">Revised as of 02/12/2024<br><b>ANNEX 1</b></span></div>" +
+    "<div class=\"sh-head\"><img src=\"deped-seal.png\" alt=\"\" onerror=\"this.remove()\">" +
+    "<div><div class=\"sh-title\">BASIC EDUCATION ENROLLMENT FORM</div><div class=\"sh-sub\">THIS FORM IS NOT FOR SALE</div></div></div>" +
+    "<p><b>Instructions:</b> <em>Print legibly all information required in CAPITAL letters and check all appropriate boxes. " +
+    "Submit accomplished form to the Person-in-Charge/Registrar/Class Adviser. Use black or blue pen only.</em></p>" +
+    "<div class=\"row\"><div><b>1. School Year</b> " + bx(sy[0], 4) + " – " + bx(sy[1], 4) + "</div>" +
+    "<div><b>Learner Reference No. (LRN)? If applicable:</b><br>" + bx(r.lrn, 12) + "</div></div>" +
+    "<p><b>2. Grade Level to Enroll:</b></p>" +
+    "<p>" + cb(graded) + " Graded, specify Grade Level " + bx(graded ? r.grade : "", 2) + "<br>" +
+    cb(!graded) + " Non-Graded <em>(For Special Needs Education (SNEd) Only)</em></p>" +
+    "<p><b>3. Learner's Personal Information</b></p>" +
+    "<div class=\"frame\"><p>PSA Birth Certificate No. (If available upon registration) <span class=\"ln\">" + esc(l.psa) + "</span></p>" +
+    "<div class=\"cols\"><div class=\"c1\">" +
+    "Last Name<br>" + bx(l.last, 20) + "<br>First Name<br>" + bx(l.first, 20) + "<br>Middle Name<br>" + bx(l.middle, 20) +
+    "<br>Extension Name e.g. Jr., III (If applicable)<br>" + bx(l.ext, 8) +
+    "</div><div class=\"c2\">Birthdate (mm/dd/yyyy)<br>" + bx(bd[1], 2) + "/" + bx(bd[2], 2) + "/" + bx(bd[0], 4) +
+    "<div class=\"row2\"><div>Age<br>" + bx(l.age, 2) + "</div><div>Sex<br>" + cb(l.sex === "Male") + " Male &nbsp;" + cb(l.sex === "Female") + " Female</div></div>" +
+    "Place of Birth (Municipality/City)<div class=\"fb\">" + esc(l.pob) + "</div>" +
+    "Religion<div class=\"fb\">" + esc(l.religion) + "</div>" +
+    "Mother Tongue<div class=\"fb\">" + esc(l.tongue) + "</div></div></div>" +
+    "<p>Belonging to any Indigenous Peoples (IP) Community/Indigenous Cultural Community?<br>" +
+    cb(l.ip === "Yes") + " Yes " + cb(l.ip === "No") + " No &nbsp; If Yes, please specify: <span class=\"ln\">" + esc(l.ipSpecify) + "</span></p>" +
+    "<p>Is your family a beneficiary of 4Ps? " + cb(l.fourps === "Yes") + " Yes " + cb(l.fourps === "No") + " No<br>" +
+    "If Yes, please write the 4Ps Household ID Number<br>" + bx(l.fourpsId, 20) + "</p>" +
+    "<p class=\"cap\">Current Address</p>" + addrTable(r.currentAddress) +
+    "<p class=\"cap\">Permanent Address &nbsp; Same with your Current Address? " + cb(r.permanentSame) + " Yes " + cb(!r.permanentSame) +
+    " No &nbsp; If Yes, proceed to item 4</p>" + addrTable(r.permanentSame ? null : r.permanentAddress) + "</div>" +
+    "<p><b>4. Parent's/Guardian's Information</b></p>" +
+    "<table class=\"g\">" + personRows("Father's Name", r.father) + personRows("Mother's Maiden Name", r.mother) +
+    personRows("Legal Guardian's Name", r.guardian) + "</table></div>";
+
+  const page2 =
+    "<div class=\"pg\">" +
+    "<p><b>5. Is the Learner under the Special Needs Education Program?</b> " + cb(r.sned === "Yes") + " Yes " + cb(r.sned === "No") + " No<br>" +
+    "<em>If Yes, check only 1, either from a1 or a2</em></p>" +
+    "<p><b><em>a1. With Diagnosis from Licensed Medical Specialist:</em></b></p>" +
+    "<div class=\"frame three\">" +
+    "<div>" + o("Attention Deficit Hyperactivity Disorder", "ADHD") + o("Autism Spectrum Disorder", "Autism Spectrum Disorder") +
+    o("Cerebral Palsy", "Cerebral Palsy") + o("Emotional-Behavior Disorder", "Emotional-Behavior Disorder") + o("Hearing Impairment", "Hearing Impairment") + "</div>" +
+    "<div>" + o("Intellectual Disability", "Intellectual Disability") + o("Learning Disability", "Learning Disability") +
+    o("Multiple Disabilities", "Multiple Disabilities") + o("Orthopedic/Physical Handicap", "Orthopedic/Physical Handicap") +
+    o("Speech/Language Disorder", "Speech/Language Disorder") + "</div>" +
+    "<div><div>" + cb(dg.indexOf("Special Health") === 0) + " Special Health Problem/Chronic Disease</div>" +
+    "<div class=\"in\">" + o("Cancer", "Special Health Problem - Cancer") + o("Non-Cancer", "Special Health Problem - Non-Cancer") + "</div>" +
+    "<div>" + cb(dg.indexOf("Visual") === 0) + " Visual Impairment</div>" +
+    "<div class=\"in\">" + o("Blind", "Visual Impairment - Blind") + o("Low Vision", "Visual Impairment - Low Vision") + "</div></div></div>" +
+    "<p><b><em>a2. With Manifestations</em></b></p>" +
+    "<div class=\"frame three\">" +
+    "<div>" + o("Difficulty in Applying Knowledge", "Difficulty in Applying Knowledge") + o("Difficulty in Communicating", "Difficulty in Communicating") +
+    o("Difficulty in Displaying Interpersonal Behavior (Emotional and Behavioral)", "Difficulty in Displaying Interpersonal Behavior") +
+    o("Difficulty in Hearing", "Difficulty in Hearing") + "</div>" +
+    "<div>" + o("Difficulty in Mobility (Walking, Climbing and Grasping)", "Difficulty in Mobility") +
+    o("Difficulty in Performing Adaptive Skills (Self-Care)", "Difficulty in Performing Adaptive Skills") +
+    o("Difficulty in Remembering, Concentrating, Paying Attention and Understanding", "Difficulty in Remembering/Concentrating") +
+    o("Difficulty in Seeing", "Difficulty in Seeing") + "</div></div>" +
+    "<p><b>b. Does the Learner have a PWD ID?</b> " + cb(r.pwdId === "Yes") + " Yes " + cb(r.pwdId === "No") + " No</p>" +
+    "<p><b>6. For Returning Learner (Balik-Aral) and those who will Transfer/Move In</b></p>" +
+    "<table class=\"g\"><tr>" + fc("Last Grade Level Completed", t.lastGrade, "50%") + fc("Last School Year Completed", t.lastSY, "50%") + "</tr><tr>" +
+    fc("Last School Attended", t.lastSchool, "50%") + "<td><small>School ID</small>" + bx(t.schoolId, 6) + "</td></tr></table>" +
+    "<p><b>7. For Learner in Senior High School</b></p>" +
+    "<table class=\"g\"><tr><td><small>Semester</small>" + cb(s.semester === "1st") + " 1st &nbsp;" + cb(s.semester === "2nd") + " 2nd</td></tr>" +
+    "<tr>" + fc("Track:", s.track) + "</tr><tr>" + fc("Strand:", s.strand) + "</tr></table>" +
+    "<p class=\"cert\">I hereby certify that the above information given are true and correct to the best of my knowledge and I allow the " +
+    "Department of Education to use my child's details to create and/or update his/her learner profile in the Learner Information System.</p>" +
+    "<p class=\"cert\">The information herein shall be treated as confidential in compliance with the Data Privacy Act of 2012.</p>" +
+    "<div class=\"sign\"><div><b>" + esc(r.certifiedBy) + "</b><span>Signature Over Printed Name of Parent/Guardian</span></div>" +
+    "<div><b>" + esc(r.signDate) + "</b><span>Date</span></div></div>" +
+    "<p class=\"refl\">Ref. No.: " + esc(r.refNo) + "</p></div>";
+
+  return page1 + page2;
+}
+
+$("printRecord").addEventListener("click", function () {
+  const r = records.find(function (x) { return x.id === openId; });
+  if (!r) return;
+  $("printSheet").innerHTML = sheetHtml(r);
+  document.body.classList.add("print-form");
+  window.print();
+});
+
+window.addEventListener("afterprint", function () {
+  document.body.classList.remove("print-form");
+});
 
 $("csvBtn").addEventListener("click", function () {
   const list = filtered();
